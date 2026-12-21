@@ -1,0 +1,33 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "android": "2.2091"
+  },
+  "version": "v1.0.0",
+  "id": "mobilador.dual-jump-keys",
+  "name": "Dual Jump Keys",
+  "developer": "Mobilador",
+  "description": "Dua tombol keyboard sebagai tombol lompat Player 1, dengan tombol vanilla diblokir di dalam level.",
+  "settings": {
+    "key-1": {
+      "type": "string",
+      "name": "Tombol Lompat 1",
+      "description": "Huruf untuk tombol lompat pertama.",
+      "default": "Z",
+      "one-of": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"]
+    },
+    "key-2": {
+      "type": "string",
+      "name": "Tombol Lompat 2",
+      "description": "Huruf untuk tombol lompat kedua.",
+      "default": "X",
+      "one-of": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"]
+    },
+    "block-vanilla": {
+      "type": "bool",
+      "name": "Blokir Tombol Vanilla",
+      "description": "Blokir Space, Panah Atas, dan W di dalam level.",
+      "default": true
+    }
+  }
+}
