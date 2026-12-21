@@ -6,7 +6,7 @@
   "version": "v1.0.0",
   "id": "mobilador.dual-jump-keys",
   "name": "Dual Jump Keys",
-  "developer": "Mobilador",
+  "developer": "Nexus",
   "description": "Use two keyboard keys for Player 1 jump, while blocking vanilla jump keys inside levels.",
   "settings": {
     "key-1": {
