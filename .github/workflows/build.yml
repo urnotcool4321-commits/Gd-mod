@@ -1,22 +1,10 @@
-name: Build Geode Mod
-
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
-
-env:
-  CMAKE_BUILD_PARALLEL_LEVEL: 2
-
+name: Build
+on: [push]
 jobs:
   build:
-    name: Build for Android64
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build the mod
-        uses: geode-sdk/build-geode-mod@main
+      - uses: geode-sdk/build-geode-mod@main
         with:
           target: Android64
-
-        ,
