@@ -7,26 +7,26 @@
   "id": "mobilador.dual-jump-keys",
   "name": "Dual Jump Keys",
   "developer": "Mobilador",
-  "description": "Dua tombol keyboard sebagai tombol lompat Player 1, dengan tombol vanilla diblokir di dalam level.",
+  "description": "Use two keyboard keys for Player 1 jump, while blocking vanilla jump keys inside levels.",
   "settings": {
     "key-1": {
       "type": "string",
-      "name": "Tombol Lompat 1",
-      "description": "Huruf untuk tombol lompat pertama.",
+      "name": "Jump Key 1",
+      "description": "Letter for the first jump key.",
       "default": "Z",
       "one-of": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"]
     },
     "key-2": {
       "type": "string",
-      "name": "Tombol Lompat 2",
-      "description": "Huruf untuk tombol lompat kedua.",
+      "name": "Jump Key 2",
+      "description": "Letter for the second jump key.",
       "default": "X",
       "one-of": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"]
     },
     "block-vanilla": {
       "type": "bool",
-      "name": "Blokir Tombol Vanilla",
-      "description": "Blokir Space, Panah Atas, dan W di dalam level.",
+      "name": "Block Vanilla Keys",
+      "description": "Block Space, Up Arrow, and W inside levels.",
       "default": true
     }
   }
