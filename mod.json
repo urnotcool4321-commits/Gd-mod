@@ -1,44 +1,6 @@
-{
-  "geode": "6.1.0",
-  "gd": {
-    "android": "2.2091"
-  },
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "id": "yescube.any-keybinds",
   "name": "Any Keybinds",
   "developer": "Yescube",
-  "description": "Bind any keyboard keys to Player 1 and Player 2 jump, while blocking vanilla jump keys inside levels.",
+  "description": "Custom keyboard keybinds for Android (2.2091) mobilador players—since mobile lacks vanilla keybind settings.",
   "repository": "https://github.com",
-  "settings": {
-    "key-1": {
-      "type": "keybind",
-      "name": "Player 1 Jump Key 1",
-      "description": "Click and press any key for Player 1's first jump button.",
-      "default": "Z"
-    },
-    "key-2": {
-      "type": "keybind",
-      "name": "Player 1 Jump Key 2",
-      "description": "Click and press any key for Player 1's second jump button.",
-      "default": "X"
-    },
-    "p2-key-1": {
-      "type": "keybind",
-      "name": "Player 2 Jump Key 1",
-      "description": "Click and press any key for Player 2's first jump button.",
-      "default": "N"
-    },
-    "p2-key-2": {
-      "type": "keybind",
-      "name": "Player 2 Jump Key 2",
-      "description": "Click and press any key for Player 2's second jump button.",
-      "default": "M"
-    },
-    "block-vanilla": {
-      "type": "bool",
-      "name": "Block Vanilla Keys",
-      "description": "Block Space, Up Arrow, and W inside levels.",
-      "default": true
-    }
-  }
-}
