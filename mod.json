@@ -3,30 +3,41 @@
   "gd": {
     "android": "2.2091"
   },
-  "version": "v1.0.0",
-  "id": "mobilador.dual-jump-keys",
+  "version": "v1.1.0",
+  "id": "yescube.dual-jump-keys",
   "name": "Dual Jump Keys",
-  "developer": "Nexus",
-  "description": "Use two keyboard keys for Player 1 jump, while blocking vanilla jump keys inside levels.",
+  "developer": "Yescube",
+  "description": "Use any two keyboard keys for Player 1 jump, while blocking vanilla jump keys inside levels.",
+  "repository": "https://github.com",
   "settings": {
     "key-1": {
       "type": "string",
       "name": "Jump Key 1",
-      "description": "Letter for the first jump key.",
+      "description": "Select the first jump key.",
       "default": "Z",
-      "one-of": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"]
+      "one-of": [
+        "A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z",
+        "0","1","2","3","4","5","6","7","8","9",
+        "Space","Up","Down","Left","Right",
+        "Shift","Control","Alt","Enter","Tab","Backspace"
+      ]
     },
     "key-2": {
       "type": "string",
       "name": "Jump Key 2",
-      "description": "Letter for the second jump key.",
+      "description": "Select the second jump key.",
       "default": "X",
-      "one-of": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"]
+      "one-of": [
+        "A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z",
+        "0","1","2","3","4","5","6","7","8","9",
+        "Space","Up","Down","Left","Right",
+        "Shift","Control","Alt","Enter","Tab","Backspace"
+      ]
     },
     "block-vanilla": {
       "type": "bool",
       "name": "Block Vanilla Keys",
-      "description": "Block Space, Up Arrow, and W inside levels.",
+      "description": "Block Space, Up Arrow, and W inside levels (unless assigned as Jump Key 1 or 2).",
       "default": true
     }
   }
