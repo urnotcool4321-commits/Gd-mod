@@ -3,11 +3,11 @@
   "gd": {
     "android": "2.2091"
   },
-  "version": "v1.3.0",
-  "id": "yescube.dual-jump-keys",
-  "name": "Dual Jump Keys",
+  "version": "v1.0.0",
+  "id": "yescube.any-keybinds",
+  "name": "Any Keybinds",
   "developer": "Yescube",
-  "description": "Press any keyboard key to bind Player 1 and Player 2 jump, while blocking vanilla jump keys inside levels.",
+  "description": "Bind any keyboard keys to Player 1 and Player 2 jump, while blocking vanilla jump keys inside levels.",
   "repository": "https://github.com",
   "settings": {
     "key-1": {
