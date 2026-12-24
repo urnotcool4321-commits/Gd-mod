@@ -5,15 +5,21 @@
 using namespace geode::prelude;
 
 namespace {
-    bool g_k1Down = false;
-    bool g_k2Down = false;
+    bool g_p1k1Down = false;
+    bool g_p1k2Down = false;
+    bool g_p2k1Down = false;
+    bool g_p2k2Down = false;
     bool g_paused = false;
 
-    enumKeyCodes parseKey(std::string const& s, enumKeyCodes fallback) {
-        if (s.size() == 1 && s[0] >= 'A' && s[0] <= 'Z') {
-            return static_cast<enumKeyCodes>(static_cast<int>(KEY_A) + (s[0] - 'A'));
+    bool matchesBind(std::string const& settingID, enumKeyCodes pressedKey) {
+        if (pressedKey == KEY_Unknown || pressedKey == KEY_None) return false;
+        auto binds = Mod::get()->getSettingValue<std::vector<Keybind>>(settingID);
+        for (auto const& bind : binds) {
+            if (bind.key == pressedKey) {
+                return true;
+            }
         }
-        return fallback;
+        return false;
     }
 
     bool isVanillaJump(enumKeyCodes k) {
@@ -21,12 +27,17 @@ namespace {
     }
 
     void resetState(bool releaseIfHeld) {
-        bool held = g_k1Down || g_k2Down;
-        g_k1Down = false;
-        g_k2Down = false;
-        if (releaseIfHeld && held) {
+        bool p1Held = g_p1k1Down || g_p1k2Down;
+        bool p2Held = g_p2k1Down || g_p2k2Down;
+        g_p1k1Down = false;
+        g_p1k2Down = false;
+        g_p2k1Down = false;
+        g_p2k2Down = false;
+
+        if (releaseIfHeld) {
             if (auto pl = PlayLayer::get()) {
-                if (pl->m_player1) pl->m_player1->releaseButton(PlayerButton::Jump);
+                if (p1Held && pl->m_player1) pl->m_player1->releaseButton(PlayerButton::Jump);
+                if (p2Held && pl->m_player2) pl->m_player2->releaseButton(PlayerButton::Jump);
             }
         }
     }
@@ -39,35 +50,55 @@ $on_mod(Loaded) {
             return ListenerResult::Propagate;
         }
 
-        auto k1 = parseKey(Mod::get()->getSettingValue<std::string>("key-1"), KEY_Z);
-        auto k2 = parseKey(Mod::get()->getSettingValue<std::string>("key-2"), KEY_X);
+        bool isP1K1 = matchesBind("key-1", data.key);
+        bool isP1K2 = matchesBind("key-2", data.key);
+        bool isP2K1 = matchesBind("p2-key-1", data.key);
+        bool isP2K2 = matchesBind("p2-key-2", data.key);
 
-        if (data.key == k1 || data.key == k2) {
-            if (data.action == KeyboardInputData::Action::Repeat) {
-                return ListenerResult::Stop;
-            }
+        // --- Player 1 ---
+        if (isP1K1 || isP1K2) {
+            if (data.action == KeyboardInputData::Action::Repeat) return ListenerResult::Stop;
 
-            bool& self = (data.key == k1) ? g_k1Down : g_k2Down;
-            bool wasHeld = g_k1Down || g_k2Down;
+            bool& self = isP1K1 ? g_p1k1Down : g_p1k2Down;
+            bool wasHeld = g_p1k1Down || g_p1k2Down;
 
             if (data.action == KeyboardInputData::Action::Press) {
                 if (!self) {
                     self = true;
-                    if (!wasHeld) {
-                        pl->m_player1->pushButton(PlayerButton::Jump);
-                    }
+                    if (!wasHeld) pl->m_player1->pushButton(PlayerButton::Jump);
                 }
             } else if (data.action == KeyboardInputData::Action::Release) {
                 if (self) {
                     self = false;
-                    if (!(g_k1Down || g_k2Down)) {
-                        pl->m_player1->releaseButton(PlayerButton::Jump);
-                    }
+                    if (!(g_p1k1Down || g_p1k2Down)) pl->m_player1->releaseButton(PlayerButton::Jump);
                 }
             }
             return ListenerResult::Stop;
         }
 
+        // --- Player 2 ---
+        if (isP2K1 || isP2K2) {
+            if (data.action == KeyboardInputData::Action::Repeat) return ListenerResult::Stop;
+
+            PlayerObject* target = (pl->m_levelSettings->m_twoPlayerMode && pl->m_player2) ? pl->m_player2 : pl->m_player1;
+            bool& self = isP2K1 ? g_p2k1Down : g_p2k2Down;
+            bool wasHeld = g_p2k1Down || g_p2k2Down;
+
+            if (data.action == KeyboardInputData::Action::Press) {
+                if (!self) {
+                    self = true;
+                    if (!wasHeld && target) target->pushButton(PlayerButton::Jump);
+                }
+            } else if (data.action == KeyboardInputData::Action::Release) {
+                if (self) {
+                    self = false;
+                    if (!(g_p2k1Down || g_p2k2Down) && target) target->releaseButton(PlayerButton::Jump);
+                }
+            }
+            return ListenerResult::Stop;
+        }
+
+        // --- Blokir Tombol Vanilla ---
         if (Mod::get()->getSettingValue<bool>("block-vanilla") && isVanillaJump(data.key)) {
             return ListenerResult::Stop;
         }
