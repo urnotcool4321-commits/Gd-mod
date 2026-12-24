@@ -10,5 +10,5 @@ jobs:
           target: Android64
       - uses: actions/upload-artifact@v4
         with:
-          name: DualJumpKeys-mod
-          path: build/yescube.dual-jump-keys.geode
+          name: AnyKeybinds-mod
+          path: build/yescube.any-keybinds.geode
