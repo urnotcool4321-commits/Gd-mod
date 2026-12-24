@@ -3,41 +3,41 @@
   "gd": {
     "android": "2.2091"
   },
-  "version": "v1.1.0",
+  "version": "v1.3.0",
   "id": "yescube.dual-jump-keys",
   "name": "Dual Jump Keys",
   "developer": "Yescube",
-  "description": "Use any two keyboard keys for Player 1 jump, while blocking vanilla jump keys inside levels.",
+  "description": "Press any keyboard key to bind Player 1 and Player 2 jump, while blocking vanilla jump keys inside levels.",
   "repository": "https://github.com",
   "settings": {
     "key-1": {
-      "type": "string",
-      "name": "Jump Key 1",
-      "description": "Select the first jump key.",
-      "default": "Z",
-      "one-of": [
-        "A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z",
-        "0","1","2","3","4","5","6","7","8","9",
-        "Space","Up","Down","Left","Right",
-        "Shift","Control","Alt","Enter","Tab","Backspace"
-      ]
+      "type": "keybind",
+      "name": "Player 1 Jump Key 1",
+      "description": "Click and press any key for Player 1's first jump button.",
+      "default": "Z"
     },
     "key-2": {
-      "type": "string",
-      "name": "Jump Key 2",
-      "description": "Select the second jump key.",
-      "default": "X",
-      "one-of": [
-        "A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z",
-        "0","1","2","3","4","5","6","7","8","9",
-        "Space","Up","Down","Left","Right",
-        "Shift","Control","Alt","Enter","Tab","Backspace"
-      ]
+      "type": "keybind",
+      "name": "Player 1 Jump Key 2",
+      "description": "Click and press any key for Player 1's second jump button.",
+      "default": "X"
+    },
+    "p2-key-1": {
+      "type": "keybind",
+      "name": "Player 2 Jump Key 1",
+      "description": "Click and press any key for Player 2's first jump button.",
+      "default": "N"
+    },
+    "p2-key-2": {
+      "type": "keybind",
+      "name": "Player 2 Jump Key 2",
+      "description": "Click and press any key for Player 2's second jump button.",
+      "default": "M"
     },
     "block-vanilla": {
       "type": "bool",
       "name": "Block Vanilla Keys",
-      "description": "Block Space, Up Arrow, and W inside levels (unless assigned as Jump Key 1 or 2).",
+      "description": "Block Space, Up Arrow, and W inside levels.",
       "default": true
     }
   }
